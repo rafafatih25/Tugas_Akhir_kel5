@@ -431,7 +431,8 @@ class DashboardMahasiswa extends Dashboard {
 // ================= KELOLA MAHASISWA =================
 class KelolaMahasiswa extends JFrame implements CrudNilai {
 
-    JTextField txtNim, txtNama, txtPass;
+    // encapsulation
+    private JTextField txtNim, txtNama, txtPass;
     JTable table;
     DefaultTableModel model;
 
@@ -456,34 +457,50 @@ class KelolaMahasiswa extends JFrame implements CrudNilai {
         model.addColumn("Password");
 
         table = new JTable(model);
-
         add(new JLabel("NIM"));
         add(txtNim);
         add(new JLabel("Nama"));
         add(txtNama);
         add(new JLabel("Password"));
         add(txtPass);
-
         add(tambah);
         add(update);
         add(hapus);
         add(refresh);
-
         add(new JScrollPane(table));
 
         tampilData();
-
-        tambah.addActionListener(e->tambah());
-        update.addActionListener(e->update());
-        hapus.addActionListener(e->hapus());
-        refresh.addActionListener(e->tampilData());
+        tambah.addActionListener(e -> tambah());
+        update.addActionListener(e -> update());
+        hapus.addActionListener(e -> hapus());
+        refresh.addActionListener(e -> tampilData());
 
         setVisible(true);
     }
 
+    // getter dan setter
+    public JTextField getTxtNim() {
+        return txtNim;
+    }
+    public void setTxtNim(JTextField txtNim) {
+        this.txtNim = txtNim;
+    }
+    public JTextField getTxtNama() {
+        return txtNama;
+    }
+    public void setTxtNama(JTextField txtNama) {
+        this.txtNama = txtNama;
+    }
+    public JTextField getTxtPass() {
+        return txtPass;
+    }
+
+    public void setTxtPass(JTextField txtPass) {
+        this.txtPass = txtPass;
+    }
+
     void tampilData(){
         model.setRowCount(0);
-
         try(Connection c = Koneksi.getConnection()){
             ResultSet rs = c.createStatement()
                     .executeQuery("SELECT * FROM mahasiswa");
@@ -504,13 +521,12 @@ class KelolaMahasiswa extends JFrame implements CrudNilai {
     @Override
     public void tambah(){
         try(Connection c = Koneksi.getConnection()){
+
             PreparedStatement ps = c.prepareStatement(
                     "INSERT INTO mahasiswa VALUES(?,?,?)");
-
-            ps.setString(1, txtNim.getText());
-            ps.setString(2, txtNama.getText());
-            ps.setString(3, txtPass.getText());
-
+            ps.setString(1, getTxtNim().getText());
+            ps.setString(2, getTxtNama().getText());
+            ps.setString(3, getTxtPass().getText());
             ps.executeUpdate();
             tampilData();
 
@@ -521,14 +537,14 @@ class KelolaMahasiswa extends JFrame implements CrudNilai {
 
     @Override
     public void update(){
+
         try(Connection c = Koneksi.getConnection()){
             PreparedStatement ps = c.prepareStatement(
                     "UPDATE mahasiswa SET nama=?, password=? WHERE nim=?");
 
-            ps.setString(1, txtNama.getText());
-            ps.setString(2, txtPass.getText());
-            ps.setString(3, txtNim.getText());
-
+            ps.setString(1, getTxtNama().getText());
+            ps.setString(2, getTxtPass().getText());
+            ps.setString(3, getTxtNim().getText());
             ps.executeUpdate();
             tampilData();
 
@@ -539,12 +555,11 @@ class KelolaMahasiswa extends JFrame implements CrudNilai {
 
     @Override
     public void hapus(){
+
         try(Connection c = Koneksi.getConnection()){
             PreparedStatement ps = c.prepareStatement(
                     "DELETE FROM mahasiswa WHERE nim=?");
-
-            ps.setString(1, txtNim.getText());
-
+            ps.setString(1, getTxtNim().getText());
             ps.executeUpdate();
             tampilData();
 
